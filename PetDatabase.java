@@ -2,7 +2,7 @@
  * Name: Thomas Sauro
  * Course: CSC 422
  * Assignment: Assignment 1, Part 2
- * Date: 1/16/26
+ * Date: 1/17/26
  *
  * File: PetDatabase.java
  * Description:
@@ -25,7 +25,9 @@ public class PetDatabase {
             switch (choice) {
                 case 1 -> showPets();
                 case 2 -> addPets();
-                case 3 -> { 
+                case 3 -> searchByName();
+                case 4 -> searchByAge();
+                case 5 -> { 
                     System.out.println("Goodbye!"); 
                     return; 
                 }
@@ -39,7 +41,9 @@ public class PetDatabase {
         System.out.println("What would you like to do?");
         System.out.println("1) View all pets");
         System.out.println("2) Add more pets");
-        System.out.println("3) Exit program");
+        System.out.println("3) Search pets by name");
+        System.out.println("4) Search pets by age");
+        System.out.println("5) Exit program");
         System.out.print("Your choice: ");
     }
 
@@ -59,14 +63,40 @@ public class PetDatabase {
     }
 
     private void showPets() {
+        printTable(pets);
+    }
+
+    private void searchByName() {
+        System.out.print("Enter a name to search: ");
+        String name = scanner.nextLine().toLowerCase();
+        ArrayList<Pet> results = new ArrayList<>();
+        for (int i = 0; i < pets.size(); i++) {
+            if (pets.get(i).getName().toLowerCase().equals(name)) {
+                results.add(pets.get(i));
+            }
+        }
+        printTable(results);
+    }
+
+    private void searchByAge() {
+        System.out.print("Enter age to search: ");
+        int age = Integer.parseInt(scanner.nextLine());
+        ArrayList<Pet> results = new ArrayList<>();
+        for (Pet pet : pets) {
+            if (pet.getAge() == age) results.add(pet);
+        }
+        printTable(results);
+    }
+
+    private void printTable(ArrayList<Pet> list) {
         System.out.println("+----------------------+");
         System.out.println("| ID | NAME      | AGE |");
         System.out.println("+----------------------+");
-        for (int i = 0; i < pets.size(); i++) {
-            System.out.printf("| %2d | %-10s | %3d |%n", i, pets.get(i).getName(), pets.get(i).getAge());
+        for (int i = 0; i < list.size(); i++) {
+            System.out.printf("| %2d | %-10s | %3d |%n", i, list.get(i).getName(), list.get(i).getAge());
         }
         System.out.println("+----------------------+");
-        System.out.println(pets.size() + " rows in set.");
+        System.out.println(list.size() + " rows in set.");
     }
 
     public static void main(String[] args) {
