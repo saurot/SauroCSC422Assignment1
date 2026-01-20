@@ -2,7 +2,7 @@
  * Name: Thomas Sauro
  * Course: CSC 422
  * Assignment: Assignment 1, Part 2
- * Date: 1/17/26
+ * Date: 1/18/26
  *
  * File: PetDatabase.java
  * Description:
@@ -25,9 +25,11 @@ public class PetDatabase {
             switch (choice) {
                 case 1 -> showPets();
                 case 2 -> addPets();
-                case 3 -> searchByName();
-                case 4 -> searchByAge();
-                case 5 -> { 
+                case 3 -> updatePet();
+                case 4 -> removePet();
+                case 5 -> searchByName();
+                case 6 -> searchByAge();
+                case 7 -> { 
                     System.out.println("Goodbye!"); 
                     return; 
                 }
@@ -41,9 +43,11 @@ public class PetDatabase {
         System.out.println("What would you like to do?");
         System.out.println("1) View all pets");
         System.out.println("2) Add more pets");
-        System.out.println("3) Search pets by name");
-        System.out.println("4) Search pets by age");
-        System.out.println("5) Exit program");
+        System.out.println("3) Update an existing pet");
+        System.out.println("4) Remove an existing pet");
+        System.out.println("5) Search pets by name");
+        System.out.println("6) Search pets by age");
+        System.out.println("7) Exit program");
         System.out.print("Your choice: ");
     }
 
@@ -66,13 +70,43 @@ public class PetDatabase {
         printTable(pets);
     }
 
+    private void updatePet() {
+        showPets();
+        System.out.print("Enter the pet ID you want to update: ");
+        int id = Integer.parseInt(scanner.nextLine());
+        if (id >= 0 && id < pets.size()) {
+            System.out.print("Enter new name and new age: ");
+            String[] parts = scanner.nextLine().split(" ");
+            Pet oldPet = pets.get(id);
+            String oldName = oldPet.getName();
+            int oldAge = oldPet.getAge();
+            oldPet.setName(parts[0]);
+            oldPet.setAge(Integer.parseInt(parts[1]));
+            System.out.printf("%s %d changed to %s %d.%n", oldName, oldAge, oldPet.getName(), oldPet.getAge());
+        } else {
+            System.out.println("Invalid ID.");
+        }
+    }
+
+    private void removePet() {
+        showPets();
+        System.out.print("Enter the pet ID to remove: ");
+        int id = Integer.parseInt(scanner.nextLine());
+        if (id >= 0 && id < pets.size()) {
+            Pet removed = pets.remove(id);
+            System.out.printf("%s %d is removed.%n", removed.getName(), removed.getAge());
+        } else {
+            System.out.println("Invalid ID.");
+        }
+    }
+
     private void searchByName() {
         System.out.print("Enter a name to search: ");
         String name = scanner.nextLine().toLowerCase();
         ArrayList<Pet> results = new ArrayList<>();
-        for (int i = 0; i < pets.size(); i++) {
-            if (pets.get(i).getName().toLowerCase().equals(name)) {
-                results.add(pets.get(i));
+        for (Pet pet : pets) {
+            if (pet.getName().toLowerCase().equals(name)) {
+                results.add(pet);
             }
         }
         printTable(results);
